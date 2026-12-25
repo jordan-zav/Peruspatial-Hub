@@ -13,7 +13,7 @@ This preserves relative imports and QGIS plugin loading.
 
 ## Build an installer
 
-Current version: 1.4.0, declared in metadata.txt. From the repository root:
+Current version: 1.4.1, declared in metadata.txt. From the repository root:
 
 ~~~text
 python scripts/package_plugin.py --outdir releases/NEW_DELIVERY --no-legacy

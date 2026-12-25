@@ -17,6 +17,15 @@ def test_metadata_links_use_canonical_repository():
     assert general["tracker"].rstrip("/").lower().endswith("/peruspatial-hub/issues")
 
 
+def test_dual_qgis_compatibility_metadata():
+    general = metadata()
+    assert general["version"] == "1.4.1"
+    assert general["qgisMinimumVersion"] == "3.34"
+    assert general["qgisMaximumVersion"] == "4.99"
+    assert "supportsQt6" not in general
+    assert general["changelog"].startswith(f"{general['version']} - ")
+
+
 def test_documentation_uses_metadata_version():
     version = metadata()["version"]
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")

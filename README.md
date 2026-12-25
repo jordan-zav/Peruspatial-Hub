@@ -15,9 +15,9 @@ server's styling, or expanded to load individual vector sublayers. Right-click a
 MapServer sublayer to choose **Añadir como mapa ráster**. Rendered maps are distinct
 from original pixel datasets published through an image service.
 
-[![Source 1.4.0](https://img.shields.io/badge/source-1.4.0-2563eb)](metadata.txt)
+[![Source 1.4.1](https://img.shields.io/badge/source-1.4.1-2563eb)](metadata.txt)
 [![Release](https://img.shields.io/github/v/release/jordan-zav/Peruspatial-Hub?color=7c3aed)](https://github.com/jordan-zav/Peruspatial-Hub/releases/latest)
-[![QGIS 3.34+](https://img.shields.io/badge/QGIS-3.34%2B-589632?logo=qgis&logoColor=white)](https://qgis.org/)
+[![QGIS 3.34–3.x · 4.4–4.x](https://img.shields.io/badge/QGIS-3.34%2B%20%7C%204.4%2B-589632?logo=qgis&logoColor=white)](https://qgis.org/)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-0f766e)](LICENSE)
 
 </div>
@@ -31,14 +31,15 @@ updating GitHub assets does not clear that portal status.
 ## Install and start
 
 1. Download the ZIP from the [latest release](https://github.com/jordan-zav/Peruspatial-Hub/releases/latest).
-2. In QGIS 3.34+, open Plugins → Manage and Install Plugins → Install from ZIP.
+2. Open Plugins → Manage and Install Plugins → Install from ZIP.
 3. Enable PeruSpatial Hub and open Plugins → PeruSpatial Hub, or use its toolbar icon.
 4. Search a keyword or choose a category.
 5. Expand a service and double-click a layer, or use Add to map.
 6. Review institutional attribution and the layer's datum/CRS before analysis.
 
-Version **1.4.0** includes the audited catalogue, separate data type and source
-columns, rendered raster maps and fixes for browsing, favourites and keyboard
+Version **1.4.1** supports QGIS 3.34 or later in the 3.x series (Qt5) and QGIS 4.4
+or later in the 4.x series (Qt6). It retains the audited catalogue, separate data
+type and source columns, rendered raster maps and fixes for browsing, favourites and keyboard
 activation. See the [user workflow and stress audit](docs/USER_STRESS_AUDIT_20261028.md).
 
 ## Fast local search

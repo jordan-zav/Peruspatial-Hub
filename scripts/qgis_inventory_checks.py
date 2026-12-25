@@ -18,19 +18,20 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
+    args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
+    os.environ["QGIS_CUSTOM_CONFIG_PATH"] = str(args.output / "profile")
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     os.environ["QGIS_AUTH_DB_DIR_PATH"] = str(args.output / "auth")
     (args.output / "auth").mkdir(exist_ok=True)
     from qgis.core import QgsApplication, QgsCoordinateReferenceSystem, QgsSettings, Qgis
-    from qgis.PyQt.QtCore import QSettings
     from qgis.PyQt.QtWidgets import QMainWindow
 
     app = QgsApplication([], True, str(args.output / "profile"))
     app.initQgis()
-    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
-    QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, str(args.output / "settings"))
-    assert args.output.resolve() in Path(QgsSettings().fileName()).resolve().parents
+    settings_path = Path(QgsSettings().fileName()).resolve()
+    if (args.output / "profile") not in settings_path.parents:
+        raise RuntimeError(f"QGIS settings are not isolated: {settings_path}")
     QgsSettings().setValue("network/timeout", 12000)
     catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
     references = defaultdict(list)

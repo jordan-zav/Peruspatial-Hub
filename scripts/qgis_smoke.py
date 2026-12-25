@@ -3,6 +3,7 @@
 import argparse
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -18,9 +19,14 @@ def main():
     parser.add_argument("--plugin-root", type=Path, default=ROOT)
     parser.add_argument("--institution", action="append", help="Limit live provider checks to named institutions")
     args = parser.parse_args()
+    args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
+    os.environ["QGIS_CUSTOM_CONFIG_PATH"] = str(args.output / "profile")
+    os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    os.environ["QGIS_AUTH_DB_DIR_PATH"] = str(args.output / "auth")
+    (args.output / "auth").mkdir(exist_ok=True)
 
-    from qgis.PyQt.QtCore import QCoreApplication, QSettings, Qt, QByteArray, QXmlStreamReader, QSize
+    from qgis.PyQt.QtCore import QCoreApplication, Qt, QByteArray, QXmlStreamReader, QSize
     from qgis.PyQt.QtGui import QColor
     from qgis.PyQt.QtWidgets import QMainWindow, QTreeWidgetItem
     from qgis.core import (QgsApplication, QgsProject, QgsSettings, QgsMapSettings, QgsDataSourceUri,
@@ -28,16 +34,12 @@ def main():
 
     QCoreApplication.setOrganizationName("PeruSpatialHubAudit")
     QCoreApplication.setApplicationName("IsolatedSmoke")
-    QSettings.setDefaultFormat(QSettings.IniFormat)
-    QSettings.setPath(QSettings.IniFormat, QSettings.UserScope, str(args.output / "settings"))
-    app = QgsApplication([], False, str(args.output / "profile"))
+    app = QgsApplication([], True, str(args.output / "profile"))
     app.initQgis()
-    # QgsApplication may reset Qt's settings path while initializing profiles.
-    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
-    QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, str(args.output / "settings"))
     settings_path = Path(QgsSettings().fileName()).resolve()
-    if args.output.resolve() not in settings_path.parents:
+    if (args.output / "profile") not in settings_path.parents:
         raise RuntimeError(f"QGIS settings are not isolated: {settings_path}")
+    print(f"QGIS settings: {settings_path}", flush=True)
     QgsSettings().setValue("network/timeout", 12000)
     plugin_root = args.plugin_root.resolve()
     spec = importlib.util.spec_from_file_location("peru_audit_plugin", plugin_root / "__init__.py",

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Dockable panel UI for PeruSpatial Hub.
-Constructed programmatically via PyQt5.
+Constructed programmatically via QGIS's Qt bindings.
 """
 
 import os
@@ -460,7 +460,7 @@ class PeruSpatialHubPanel(QDockWidget):
         self.tree_widget.setUniformRowHeights(True)
         self.tree_widget.setAlternatingRowColors(False)
         self.tree_widget.setAccessibleName("Catálogo de servicios y capas")
-        self.tree_widget.setSelectionMode(QTreeWidget.SelectionMode.ExtendedSelection)
+        self.tree_widget.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.tree_widget.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tree_widget.customContextMenuRequested.connect(self.show_context_menu)
 

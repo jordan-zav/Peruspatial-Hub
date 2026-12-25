@@ -10,10 +10,10 @@
 Explora directorios ArcGIS REST y WMS de instituciones públicas, busca en
 un catálogo local y carga servicios ráster o vectoriales con proveedores nativos.
 
-[![Source 1.4.0](https://img.shields.io/badge/source-1.4.0-2563eb)](metadata.txt)
+[![Source 1.4.1](https://img.shields.io/badge/source-1.4.1-2563eb)](metadata.txt)
 [![Release](https://img.shields.io/github/v/release/jordan-zav/Peruspatial-Hub?color=7c3aed)](https://github.com/jordan-zav/Peruspatial-Hub/releases/latest)
 [![Tests](https://img.shields.io/github/actions/workflow/status/jordan-zav/Peruspatial-Hub/tests.yml?branch=main&label=tests)](https://github.com/jordan-zav/Peruspatial-Hub/actions/workflows/tests.yml)
-[![QGIS 3.34+](https://img.shields.io/badge/QGIS-3.34%2B-589632?logo=qgis&logoColor=white)](https://qgis.org/)
+[![QGIS 3.34–3.x · 4.4–4.x](https://img.shields.io/badge/QGIS-3.34%2B%20%7C%204.4%2B-589632?logo=qgis&logoColor=white)](https://qgis.org/)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-0f766e)](LICENSE)
 
 </div>
@@ -33,8 +33,9 @@ PeruSpatial Hub centraliza el acceso a infraestructuras de datos espaciales de
 instituciones públicas del Perú para geología, geografía, teledetección,
 ambiente, hidrocarburos, hidrogeología, arqueología y gestión territorial.
 
-Versión **1.4.0**: catálogo auditado, columnas de tipo de dato y fuente,
-carga de mapas ráster y correcciones de navegación, favoritos y teclado.
+La versión **1.4.1** admite QGIS 3.34 o posterior de la serie 3.x (Qt5) y
+QGIS 4.4 o posterior de la serie 4.x (Qt6). Conserva el catálogo auditado, las columnas de tipo de dato
+y fuente, la carga de mapas ráster y las correcciones de navegación, favoritos y teclado.
 Consulte la [campaña de pruebas de uso y estrés](docs/USER_STRESS_AUDIT_20261028.md).
 
 ## Flujo general
@@ -165,7 +166,7 @@ El empaquetador crea un ZIP con la carpeta <code>peruspatial_hub</code> requerid
 
 ## Estado del proyecto
 
-La fuente 1.4.0 se encuentra en revisión continua. El catálogo local y las
+La fuente 1.4.1 se encuentra en revisión continua. El catálogo local y las
 funciones puras tienen pruebas automatizadas; antes de cada release también se
 deben verificar el ZIP, la carga del complemento y una muestra de servicios en
 QGIS. Que un endpoint responda no garantiza que todas sus subcapas, metadatos o

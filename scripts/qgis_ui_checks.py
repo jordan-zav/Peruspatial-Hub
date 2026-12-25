@@ -23,13 +23,15 @@ def main():
     parser.add_argument("--stress-seed", type=int, default=20261028)
     parser.add_argument("--stress-iterations", type=int, choices=range(1, 31), default=8, metavar="1..30")
     args = parser.parse_args()
+    args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
+    os.environ["QGIS_CUSTOM_CONFIG_PATH"] = str(args.output / "profile")
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     os.environ["QGIS_AUTH_DB_DIR_PATH"] = str(args.output / "auth")
     (args.output / "auth").mkdir(exist_ok=True)
 
     from qgis.PyQt import sip
-    from qgis.PyQt.QtCore import Qt, QCoreApplication, QSettings, QTimer, QEvent
+    from qgis.PyQt.QtCore import Qt, QCoreApplication, QTimer, QEvent
     from qgis.PyQt.QtGui import QFont, QPalette, QColor, QFontDatabase
     from qgis.PyQt.QtTest import QTest
     from qgis.PyQt.QtWidgets import QApplication, QMainWindow, QTreeWidgetItem, QMessageBox
@@ -43,10 +45,11 @@ def main():
     if system_font.is_file():
         QFontDatabase.addApplicationFont(str(system_font))
     app.setFont(QFont("Segoe UI", 10))
-    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
-    QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, str(args.output / "settings"))
-    if args.output.resolve() not in Path(QgsSettings().fileName()).resolve().parents:
-        raise RuntimeError("Test QGIS settings are not isolated")
+    # Native providers also use the profile configured at application startup.
+    settings_path = Path(QgsSettings().fileName()).resolve()
+    if (args.output / "profile") not in settings_path.parents:
+        raise RuntimeError(f"QGIS settings are not isolated: {settings_path}")
+    print(f"QGIS settings: {settings_path}", flush=True)
 
     spec = importlib.util.spec_from_file_location("peru_ui_checks", args.plugin_root / "__init__.py",
         submodule_search_locations=[str(args.plugin_root)])

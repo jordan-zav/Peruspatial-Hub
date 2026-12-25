@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 - 2026-12-25
+
+- Compatibilidad con QGIS 3.34 o posterior de la serie 3.x (Qt5) y QGIS 4.4 o posterior de la serie 4.x (Qt6).
+
 ## 1.4.0 - 2026-10-28
 
 - Reemisión de seguridad: lector XML incremental con entidades bloqueadas y límites de recursos; 51 pruebas y escaneo Bandit del ZIP instalable sin hallazgos. La 1.4.0 original fue bloqueada por el portal QGIS; allí se necesita un número nuevo para otra subida.

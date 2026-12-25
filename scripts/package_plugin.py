@@ -60,6 +60,7 @@ MANDATORY_METADATA_KEYS = (
 METADATA_KEY_ORDER = (
     "name",
     "qgisMinimumVersion",
+    "qgisMaximumVersion",
     "description",
     "about",
     "version",
