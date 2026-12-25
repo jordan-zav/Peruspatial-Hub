@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use PeruSpatial Hub, please cite it as follows."
+title: "PeruSpatial Hub: Official Peruvian geospatial services explorer for QGIS"
+type: software
+authors:
+  - family-names: "Zavaleta"
+    given-names: "Jordan"
+    affiliation: "Universidad Nacional de Ingeniería"
+    email: "jordanzav@gisgeo.dev"
+version: "1.4.1"
+date-released: 2026-12-25
+repository-code: "https://github.com/jordan-zav/Peruspatial-Hub"
+url: "https://github.com/jordan-zav/Peruspatial-Hub"
+license: "GPL-3.0-or-later"

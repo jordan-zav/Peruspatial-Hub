@@ -20,9 +20,8 @@ python scripts/package_plugin.py --outdir releases/NEW_DELIVERY --no-legacy
 ~~~
 
 Replace NEW_DELIVERY with a new dated directory. Keep previous delivery folders
-when reproducing or correcting an installer. In managed local environments,
-invoke development commands through the existing DEVRESOURCES_RUN.cmd launcher.
-Machine-specific launchers and resource configuration remain local.
+when reproducing or correcting an installer. Run development commands in an
+isolated local Python environment.
 
 The archive must contain exactly one top-level plugin directory named
 peruspatial_hub. Preserve its spelling and case: the QGIS repository matches it

@@ -1,0 +1,31 @@
+{
+  "title": "PeruSpatial Hub: Official Peruvian geospatial services explorer for QGIS",
+  "version": "1.4.1",
+  "upload_type": "software",
+  "description": "QGIS plugin to explore official geospatial services from Peru via ArcGIS REST and WMS, verify live service availability, and load native raster and vector layers in QGIS 3 and QGIS 4.",
+  "creators": [
+    {
+      "name": "Zavaleta, Jordan",
+      "affiliation": "Universidad Nacional de Ingeniería"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "QGIS",
+    "Peru",
+    "geospatial",
+    "ArcGIS REST",
+    "WMS",
+    "geology",
+    "mining",
+    "geophysics",
+    "IDEP"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jordan-zav/Peruspatial-Hub",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
